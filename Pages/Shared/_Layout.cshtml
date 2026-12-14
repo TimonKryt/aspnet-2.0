@@ -1,0 +1,65 @@
+﻿﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - dagomyswebapp</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <a class="site-logo" asp-page="/Index">
+                College<span>Job</span>
+            </a>
+            <nav class="site-nav">
+                <a asp-page="/Index">Главная</a>
+                <a asp-page="/Resumes">Каталог резюме</a>
+                <a asp-page="/CreateResume">Создать резюме</a>
+                <a asp-page="/About">О проекте</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-page="/MyResumes">Мои резюме</a>
+                    <a asp-page="/Account/Profile">Профиль</a>
+                    <form id="logoutForm" asp-page="/Account/Logout" method="post" onsubmit="return confirm('Вы действительно хотите выйти из аккаунта?');">
+                        <button type="submit" class="nav-logout-btn">Выйти</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-page="/Account/Login">Войти</a>
+                    <a asp-page="/Account/Register">Регистрация</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main role="main" class="site-main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <a class="footer-logo" asp-page="/Index">
+                College<span>Job</span>
+            </a>
+            <p>Платформа для старта профессиональной карьеры</p>
+            <span class="footer-copy">
+                ⓒ @DateTime.Now.Year CollegeJob
+            </span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    
+</body>
+
+</html>

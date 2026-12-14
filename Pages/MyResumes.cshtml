@@ -1,0 +1,85 @@
+@page
+@model dagomyswebapp.Pages.MyResumesModel
+@{
+    ViewData["Title"] = "Мои резюме";
+}
+
+<div class="resumes-page">
+    <div class="resumes-heading">
+        <div>
+            <p class="home-label">COLLEGEJOB</p>
+            <h1>Мои резюме</h1>
+            <p>Управляйте своими анкетами и отслеживайте актуальность данных</p>
+        </div>
+
+        <a class="home-button" asp-page="/CreateResume">
+            Создать резюме
+        </a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="status-success">@Model.StatusMessage</div>
+    }
+
+    <p class="resumes-count">
+        Всего ваших резюме: @Model.Students.Count
+    </p>
+
+    @if (Model.Students.Count == 0)
+    {
+        <div class="resume-empty">
+            <h2>У вас пока нет резюме</h2>
+            <p>Создайте свою первую анкету, чтобы работодатели могли вас найти</p>
+            <a asp-page="/CreateResume">Создать первое резюме</a>
+        </div>
+    }
+    else
+    {
+        <div class="resumes-grid">
+            @foreach (var student in Model.Students)
+            {
+                <article class="resume-card">
+                    <p class="resume-speciality">
+                        @(string.IsNullOrWhiteSpace(student.Speciality) ? "Специальность не указана" : student.Speciality)
+                    </p>
+                    <h2>@student.First_Name @student.Middle_Name @student.Last_Name</h2>
+
+                    <div class="resume-details">
+                        <p>
+                            <strong>Email:</strong>
+                            @student.Email
+                        </p>
+                        <p>
+                            <strong>Телефон:</strong>
+                            @student.Phone
+                        </p>
+                        @if (!string.IsNullOrWhiteSpace(student.City))
+                        {
+                            <p>
+                                <strong>Город:</strong>
+                                @student.City
+                            </p>
+                        }
+                        <p>
+                            <strong>Технологии:</strong>
+                            @(student.Technologies != null && student.Technologies.Count > 0
+                                ? string.Join(", ", student.Technologies)
+                                : "Не указаны")
+                        </p>
+                    </div>
+
+                    <div class="my-resume-actions">
+                        <a class="resume-details-button" asp-page="/Resume" asp-route-id="@student.id">
+                            Подробнее
+                        </a>
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@student.id"
+                              onsubmit="return confirm('Вы действительно хотите удалить это резюме?');">
+                            <button type="submit" class="my-resume-delete-button">Удалить</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,1338 @@
+/* ==========================================================================
+   CollegeJob — основные стили сайта
+   Стиль: деловой — белый фон, синий акцент, тонкие рамки, без градиентов.
+
+   Палитра, шрифты, отступы и скругления заданы один раз в блоке :root.
+   Чтобы изменить тему всего сайта, достаточно поменять значения переменных.
+   ========================================================================== */
+
+/* =======================================
+   ПЕРЕМЕННЫЕ ТЕМЫ
+   ======================================= */
+
+:root {
+  /* --- Цвета --- */
+  --color-bg: #ffffff;               /* фон страницы */
+  --color-surface: #ffffff;          /* фон карточек */
+  --color-surface-muted: #f8fafc;    /* фон панелей: поиск, сводка в профиле */
+  --color-text: #1f2937;             /* основной текст */
+  --color-text-muted: #6b7280;       /* второстепенный текст */
+  --color-heading: #132b63;          /* заголовки (тёмно-синий) */
+  --color-border: #e5e7eb;           /* рамки карточек и разделители */
+  --color-border-strong: #d1d5db;    /* рамки полей и второстепенных кнопок */
+
+  --color-accent: #1d4ed8;           /* основной синий: кнопки, ссылки */
+  --color-accent-hover: #1e40af;
+  --color-accent-active: #1e3a8a;
+  --color-accent-soft: #eff6ff;      /* светло-синяя подложка */
+  --color-accent-border: #bfdbfe;
+  --color-accent-text: #1e40af;      /* синий текст на светло-синей подложке */
+
+  --color-danger: #dc2626;           /* удаление, ошибки */
+  --color-danger-hover: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-danger-border: #fecaca;
+
+  --color-success: #15803d;          /* сообщения об успехе */
+  --color-success-soft: #f0fdf4;
+  --color-success-border: #bbf7d0;
+
+  --color-focus-ring: rgba(29, 78, 216, 0.18);
+  --color-danger-ring: rgba(220, 38, 38, 0.18);
+
+  /* --- Типографика --- */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-base: 15px;
+  --font-size-lg: 17px;
+  --font-size-h1: 28px;
+  --font-size-h1-hero: 36px;
+  --font-size-h2: 18px;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+
+  /* --- Форма: рамки, тени, скругления --- */
+  --border-card: 1px solid var(--color-border);
+  --radius-sm: 4px;    /* теги */
+  --radius-md: 6px;    /* кнопки, поля */
+  --radius-lg: 8px;    /* карточки */
+  --shadow-card-hover: 0 1px 3px rgba(16, 24, 40, 0.08);
+
+  /* --- Отступы --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* --- Раскладка --- */
+  --container-wide: 1100px;   /* шапка, каталог */
+  --container-medium: 900px;  /* главная */
+  --container-narrow: 800px;  /* резюме, «О сайте» */
+  --container-form: 560px;    /* формы */
+  --control-height: 40px;     /* высота полей и кнопок */
+}
+
+/* =======================================
+   БАЗА
+   ======================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-heading);
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+button {
+  font-family: inherit;
+}
+
+code {
+  padding: 2px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Страницы без обёртки (Error, Privacy) */
+.site-main > h1 {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-h1);
+}
+
+.site-main > h2 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: 20px;
+}
+
+.site-main > h3 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+.site-main > p {
+  max-width: 720px;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+/* =======================================
+   ШАПКА (HEADER)
+   ======================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-bg);
+  border-top: 3px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-container {
+  max-width: var(--container-wide);
+  min-height: 62px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* Логотип */
+.site-logo,
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  text-decoration: none;
+  color: var(--color-heading);
+}
+
+.site-logo {
+  font-size: 22px;
+}
+
+.footer-logo {
+  font-size: 18px;
+}
+
+/* Квадратный знак перед логотипом */
+.site-logo::before,
+.footer-logo::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-right: var(--space-2);
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+.site-logo span,
+.footer-logo span {
+  color: var(--color-accent);
+}
+
+/* Навигация */
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.site-nav a {
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-nav a:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* Форма и кнопка выхода в шапке */
+.site-nav form {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 0 var(--space-2);
+}
+
+.nav-logout-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-logout-btn:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.nav-logout-btn:active {
+  background: var(--color-danger-soft);
+}
+
+/* =======================================
+   ОСНОВНОЙ КОНТЕНТ (MAIN) И ПОДВАЛ (FOOTER)
+   ======================================= */
+
+.site-main {
+  flex: 1;
+  width: 100%;
+  padding: var(--space-8) var(--space-5) 56px;
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-container {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+}
+
+.footer-container p {
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+
+.footer-copy {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* =======================================
+   ОБЩИЕ ЭЛЕМЕНТЫ: КНОПКИ, НАДПИСИ-ЯРЛЫКИ, ТЕГИ
+   ======================================= */
+
+/* Основная (синяя) кнопка */
+.home-button,
+.resume-empty a,
+.form-button,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.home-button:hover,
+.resume-empty a:hover,
+.form-button:hover,
+.btn-primary:hover {
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+  color: #ffffff;
+}
+
+.home-button:active,
+.resume-empty a:active,
+.form-button:active,
+.btn-primary:active {
+  border-color: var(--color-accent-active);
+  background: var(--color-accent-active);
+}
+
+/* Второстепенная (контурная синяя) кнопка */
+.home-button-secondary,
+.resume-details-button,
+.resume-detail-actions .home-button + .home-button {
+  border-color: var(--color-accent);
+  background: var(--color-bg);
+  color: var(--color-accent);
+}
+
+.home-button-secondary:hover,
+.resume-details-button:hover,
+.resume-detail-actions .home-button + .home-button:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.resume-details-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Нейтральная (серая) контурная кнопка: «Сбросить», «Очистить» */
+.search-reset,
+.clear-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.search-reset:hover,
+.clear-button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Надпись-ярлык над заголовком (COLLEGEJOB, специальность) */
+.home-label,
+.resume-speciality {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Теги навыков и языков */
+.resume-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.resume-skill {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* =======================================
+   ГЛАВНАЯ СТРАНИЦА (INDEX)
+   ======================================= */
+
+.home-page {
+  max-width: var(--container-medium);
+  margin: 0 auto;
+}
+
+/* Блок-баннер (Hero) */
+.home-hero {
+  margin-top: var(--space-6);
+  padding: 40px;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-lg);
+}
+
+.home-hero h1 {
+  max-width: 620px;
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-h1-hero);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.home-hero p:not(.home-label) {
+  max-width: 560px;
+  margin-bottom: var(--space-6);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* Кнопки действий */
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Карточки-преимущества */
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5);
+  padding-top: var(--space-8);
+}
+
+.home-feature {
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.15s ease;
+}
+
+.home-feature:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.home-feature h2,
+.about-feature h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+}
+
+.home-feature p {
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* =======================================
+   СТРАНИЦА ОПИСАНИЯ (О ПРОЕКТЕ)
+   ======================================= */
+
+.about-feature {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-8);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.about-feature h2 {
+  font-size: 20px;
+}
+
+.about-feature p {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* =======================================
+   КАТАЛОГ РЕЗЮМЕ (RESUMES, MYRESUMES)
+   ======================================= */
+
+.resumes-page {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+}
+
+/* Блок заголовка каталога */
+.resumes-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.resumes-heading h1 {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+}
+
+.resumes-heading > div > p:not(.home-label) {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+.resumes-count {
+  margin: var(--space-5) 0 var(--space-4);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Пустое состояние (когда нет резюме) */
+.resume-empty {
+  padding: 40px var(--space-6);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.resume-empty h2 {
+  margin-bottom: var(--space-2);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.resume-empty p {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+/* Сетка карточек резюме */
+.resumes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-5);
+}
+
+/* Карточка резюме */
+.resume-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.resume-card:hover {
+  border-color: var(--color-accent-border);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.resume-card h2 {
+  margin: var(--space-1) 0 2px;
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.resume-details {
+  flex-grow: 1; /* Чтобы кнопки всегда были внизу карточки */
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.resume-details p {
+  margin-bottom: 6px;
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.resume-details strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Сообщение об успехе (после удаления резюме, после сохранения профиля) */
+.status-success {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-success-soft);
+  border: 1px solid var(--color-success-border);
+  border-radius: var(--radius-md);
+  color: var(--color-success);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.resumes-page > .status-success {
+  margin-top: var(--space-5);
+}
+
+/* Кнопки «Подробнее» и «Удалить» в списке моих резюме */
+.my-resume-actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.my-resume-actions .resume-details-button,
+.my-resume-actions form {
+  flex: 1;
+}
+
+.my-resume-actions form {
+  display: flex;
+}
+
+.my-resume-delete-button {
+  flex: 1;
+}
+
+/* =======================================
+   ПАНЕЛЬ ПОИСКА РЕЗЮМЕ
+   ======================================= */
+
+.resume-search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-muted);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.search-field {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-field label {
+  margin-bottom: 6px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.search-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* =======================================
+   СТРАНИЦА ОДНОГО РЕЗЮМЕ (RESUME)
+   ======================================= */
+
+.resume-detail-page {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+}
+
+.resume-detail-card {
+  padding: var(--space-8) 40px;
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.resume-detail-card h1 {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.resume-detail-section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.resume-detail-section h2 {
+  margin-bottom: var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-accent);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.resume-detail-section p {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.resume-detail-section strong {
+  margin-right: var(--space-1);
+  color: var(--color-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.resume-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+/* =======================================
+   ФОРМЫ (CREATERESUME, EDITRESUME, ACCOUNT)
+   ======================================= */
+
+.form-container {
+  max-width: var(--container-form);
+  margin: 0 auto;
+  padding: var(--space-8) 40px;
+  background: var(--color-surface);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.profile-container {
+  max-width: 640px;
+}
+
+.form-container h1 {
+  margin-bottom: var(--space-1);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.form-container p.description {
+  margin-bottom: var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.form-group {
+  margin-bottom: var(--space-5);
+}
+
+.form-group > label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+/* Поля ввода */
+/* Классы form-control / form-select / form-textarea используются в разметке форм */
+.form-group input:where(:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])),
+.form-control,
+.form-group select,
+.form-select,
+.form-group textarea,
+.form-textarea,
+.search-field input[type="text"],
+.search-field select {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group textarea {
+  height: auto;
+  min-height: 96px;
+  padding: var(--space-2) var(--space-3);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Стрелка у выпадающих списков */
+.form-group select,
+.search-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+.form-group input:where(:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]))::placeholder,
+.form-control::placeholder,
+.form-group textarea::placeholder,
+.form-textarea::placeholder,
+.search-field input[type="text"]::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+.form-group input:where(:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])):focus,
+.form-control:focus,
+.form-group select:focus,
+.form-select:focus,
+.form-group textarea:focus,
+.form-textarea:focus,
+.search-field input[type="text"]:focus,
+.search-field select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+/* Подсветка невалидного поля */
+.form-group input:where(:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])).input-validation-error,
+.form-group select.input-validation-error,
+.form-group textarea.input-validation-error {
+  border-color: var(--color-danger);
+}
+
+.form-group input:where(:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])).input-validation-error:focus,
+.form-group select.input-validation-error:focus,
+.form-group textarea.input-validation-error:focus {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px var(--color-danger-ring);
+}
+
+/* Группы переключателей и флажков в виде «таблеток» */
+.speciality {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Сам элемент управления скрыт, вместо него оформлена его подпись */
+.speciality br {
+  display: none;
+}
+
+.speciality input[type="radio"],
+.speciality input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.speciality label {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.speciality input:checked + label::before {
+  content: "✓";
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+.speciality label:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.speciality input:checked + label {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.speciality input:focus-visible + label {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Кнопки отправки форм — на всю ширину */
+.form-button,
+.form-container .btn-primary {
+  display: flex;
+  width: 100%;
+}
+
+/* Кнопка «Очистить» под кнопкой отправки — ставим обе в один ряд */
+.form-button:has(+ .clear-button) {
+  display: inline-flex;
+  width: calc(50% - 10px);
+}
+
+.form-button:has(+ .clear-button) + .clear-button {
+  margin-left: var(--space-3);
+  width: calc(50% - 10px);
+}
+
+/* Сообщения об ошибках валидации */
+.text-danger {
+  color: var(--color-danger);
+}
+
+.form-container .text-danger {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Пустые подписи ошибок не занимают место */
+.form-container span.text-danger:empty,
+.form-container .validation-summary-valid {
+  display: none;
+}
+
+/* Общий блок ошибок формы (asp-validation-summary) */
+.form-container .validation-summary-errors {
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  font-size: var(--font-size-md);
+}
+
+.validation-summary-errors ul {
+  list-style: none;
+}
+
+.validation-summary-errors li + li {
+  margin-top: var(--space-1);
+}
+
+/* Ссылки под формой (переход между входом и регистрацией) */
+.auth-footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+
+.auth-footer a {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+.auth-footer form {
+  display: inline;
+}
+
+.auth-footer-logout {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--color-danger);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.auth-footer-logout:hover {
+  text-decoration: underline;
+}
+
+/* Ссылка «Назад» над формой редактирования */
+.resume-back-link {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  color: var(--color-accent);
+}
+
+.resume-back-link::before {
+  content: "←";
+  margin-right: 6px;
+}
+
+.resume-back-link:hover {
+  color: var(--color-accent-hover);
+}
+
+/* =======================================
+   СПИСОК АНКЕТ НА СТРАНИЦЕ СОЗДАНИЯ (CREATERESUME)
+   ======================================= */
+
+/* Строка состояния: «Анкета успешно отправлена» и т. п. */
+.status {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.status:empty {
+  display: none;
+}
+
+.student-card {
+  margin-top: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Карточка последней отправленной анкеты */
+#result {
+  border-left: 3px solid var(--color-success);
+}
+
+.student-card-header {
+  margin-bottom: var(--space-3);
+}
+
+.student-card-header h2 {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.student-card-header p {
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+
+.student-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-5);
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.info-item span {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.info-item strong {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+/* Кнопки удаления */
+.delete-button,
+.my-resume-delete-button {
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-danger);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.delete-button:hover,
+.my-resume-delete-button:hover {
+  background: var(--color-danger);
+  color: #ffffff;
+}
+
+.delete-button {
+  margin-top: var(--space-4);
+}
+
+.students-section {
+  margin-top: var(--space-8);
+}
+
+.students-section h2 {
+  margin-bottom: var(--space-2);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.students-section > p,
+.result {
+  color: var(--color-text-muted);
+}
+
+/* =======================================
+   СТРАНИЦА ПРОФИЛЯ (PROFILE)
+   ======================================= */
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-6);
+  background: var(--color-surface-muted);
+  border: var(--border-card);
+  border-radius: var(--radius-lg);
+}
+
+.profile-summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-label {
+  font-size: var(--font-size-md);
+  color: var(--color-text-muted);
+}
+
+.profile-summary-info strong {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.profile-summary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.profile-summary-links .resume-details-button,
+.profile-summary-links .home-button {
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-md);
+}
+
+.profile-section-title {
+  margin-bottom: var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-accent);
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+}
+
+.profile-divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-8) 0;
+}
+
+/* =======================================
+   АДАПТИВНОСТЬ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА
+   ======================================= */
+
+@media (max-width: 700px) {
+  .header-container {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .site-nav {
+    gap: 2px;
+  }
+
+  .site-nav a {
+    padding: 6px 10px;
+    font-size: var(--font-size-sm);
+  }
+
+  .site-nav form {
+    margin-left: 0;
+  }
+
+  .site-main {
+    padding: var(--space-5) var(--space-4) 40px;
+  }
+
+  .home-hero {
+    margin-top: 0;
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .home-hero h1 {
+    font-size: var(--font-size-h1);
+  }
+
+  .home-hero p:not(.home-label) {
+    font-size: var(--font-size-base);
+  }
+
+  .home-features {
+    padding-top: var(--space-6);
+  }
+
+  .about-feature {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .resumes-heading {
+    align-items: flex-start;
+  }
+
+  .resume-search-form {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-4);
+  }
+
+  .search-field {
+    min-width: 0;
+  }
+
+  .search-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-actions .home-button,
+  .search-reset {
+    width: 100%;
+  }
+
+  .resume-detail-card,
+  .form-container {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .resume-detail-card h1 {
+    font-size: 24px;
+  }
+
+  .student-info {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-summary {
+    align-items: flex-start;
+  }
+}
+
+/* Отключаем анимации, если пользователь их не хочет */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

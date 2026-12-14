@@ -1,0 +1,32 @@
+@page
+@model dagomyswebapp.Pages.Account.RegisterModel
+
+<div class="form-container">
+    <h1>Регистрация</h1>
+    <p class="description">Создайте аккаунт для работы с резюме</p>
+
+    <form method="post">
+        <div class="form-group">
+            <label asp-for="Input.Email">Email</label>
+            <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Input.Password">Пароль</label>
+            <input asp-for="Input.Password" class="form-control" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Input.ConfirmPassword">Повторите пароль</label>
+            <input asp-for="Input.ConfirmPassword" class="form-control" />
+            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+    </form>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="auth-footer">
+        Уже есть аккаунт? <a asp-page="/Account/Login">Войти</a>
+    </div>
+</div>

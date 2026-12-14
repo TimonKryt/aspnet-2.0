@@ -1,0 +1,16 @@
+@page
+@model dagomyswebapp.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Доступ запрещён";
+}
+
+<div class="form-container">
+    <h1>Доступ запрещён</h1>
+    <p class="description">У вас нет прав для открытия этой страницы</p>
+
+    <a class="home-button" asp-page="/Resumes">Вернуться к каталогу резюме</a>
+
+    <div class="auth-footer">
+        <a asp-page="/Index">На главную</a>
+    </div>
+</div>

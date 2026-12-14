@@ -1,0 +1,27 @@
+@page
+@model dagomyswebapp.Pages.Account.LoginModel
+
+<div class="form-container">
+    <h1>Вход</h1>
+    <p class="description">Введите данные вашей учетной записи</p>
+
+    <form method="post">
+        <div class="form-group">
+            <label asp-for="Input.Email">Email</label>
+            <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Input.Password">Пароль</label>
+            <input asp-for="Input.Password" class="form-control" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="auth-footer">
+        Нет аккаунта? <a asp-page="/Account/Register">Зарегистрироваться</a>
+    </div>
+</div>

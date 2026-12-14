@@ -1,0 +1,77 @@
+@page
+@model dagomyswebapp.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<div class="form-container profile-container">
+    <h1>Личный кабинет</h1>
+    <p class="description">Управление учетной записью и контактными данными</p>
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="status-success">@Model.StatusMessage</div>
+    }
+
+    <div class="profile-summary">
+        <div class="profile-summary-info">
+            <span class="profile-label">Создано резюме</span>
+            <strong>@Model.ResumesCount</strong>
+        </div>
+        <div class="profile-summary-links">
+            <a asp-page="/MyResumes" class="resume-details-button">Мои резюме</a>
+            <a asp-page="/CreateResume" class="home-button">Создать</a>
+        </div>
+    </div>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <h2 class="profile-section-title">Основные данные</h2>
+    <form method="post" asp-page-handler="UpdateProfile">
+        <div class="form-group">
+            <label asp-for="ProfileInput.Email">Email (логин)</label>
+            <input asp-for="ProfileInput.Email" class="form-control" placeholder="name@example.com" />
+            <span asp-validation-for="ProfileInput.Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ProfileInput.PhoneNumber">Номер телефона</label>
+            <input asp-for="ProfileInput.PhoneNumber" class="form-control" placeholder="+7 (999) 000-00-00" />
+            <span asp-validation-for="ProfileInput.PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+    </form>
+
+    <hr class="profile-divider" />
+
+    <h2 class="profile-section-title">Безопасность</h2>
+    <form method="post" asp-page-handler="ChangePassword">
+        <div class="form-group">
+            <label asp-for="PasswordInput.CurrentPassword">Текущий пароль</label>
+            <input asp-for="PasswordInput.CurrentPassword" class="form-control" />
+            <span asp-validation-for="PasswordInput.CurrentPassword" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PasswordInput.NewPassword">Новый пароль</label>
+            <input asp-for="PasswordInput.NewPassword" class="form-control" />
+            <span asp-validation-for="PasswordInput.NewPassword" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PasswordInput.ConfirmPassword">Повторите новый пароль</label>
+            <input asp-for="PasswordInput.ConfirmPassword" class="form-control" />
+            <span asp-validation-for="PasswordInput.ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Обновить пароль</button>
+    </form>
+
+    <div class="auth-footer">
+        <a asp-page="/Index">На главную</a> ·
+        <form id="profileLogoutForm" asp-page="/Account/Logout" method="post" onsubmit="return confirm('Вы действительно хотите выйти из аккаунта?');">
+            <button type="submit" class="auth-footer-logout">Выйти из аккаунта</button>
+        </form>
+    </div>
+</div>
